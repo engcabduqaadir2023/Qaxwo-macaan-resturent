@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Qaxwo Wanaag - Coffee shop leh qaxwo tayo leh, dhadhan wanaagsan iyo jawi raaxo leh."
+    >
+
+    <title>Qaxwo Wanaag | Coffee Shop</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <style>
+        /* =========================
+           ROOT VARIABLES
+        ========================= */
+        :root {
+            --primary: #5a321f;
+            --primary-dark: #3b2115;
+            --secondary: #c98b55;
+            --gold: #d7a15d;
+            --cream: #fff8ed;
+            --light: #f7eee2;
+            --white: #ffffff;
+            --dark: #24150f;
+            --text: #66564d;
+            --border: #ead9c8;
+
+            --shadow: 0 15px 40px rgba(62, 34, 20, 0.12);
+            --radius: 18px;
+            --transition: 0.3s ease;
+        }
+
+        /* =========================
+           RESET
+        ========================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "DM Sans", sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .container {
+            width: min(1120px, 92%);
+            margin: auto;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 248, 237, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(90, 50, 31, 0.08);
+        }
+
+        .navbar {
+            height: 78px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* LOGO-GAAGA */
+        .logo img {
+            width: 180px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            position: relative;
+            color: var(--dark);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -7px;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: transparent;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        /* =========================
+           BUTTONS
+        ========================= */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 23px;
+            border-radius: 50px;
+            border: 2px solid transparent;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+        .hero {
+            min-height: 100vh;
+            padding: 140px 0 80px;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(36, 21, 15, 0.9),
+                    rgba(36, 21, 15, 0.45)
+                ),
+                url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=85")
+                center/cover;
+            color: var(--white);
+        }
+
+        .hero-content {
+            max-width: 680px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 15px;
+            margin-bottom: 18px;
+            border-radius: 50px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: #ffe0b6;
+            font-size: 0.9rem;
+        }
+
+        .hero h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(3rem, 7vw, 5.7rem);
+            line-height: 1.02;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: #e8b26e;
+        }
+
+        .hero p {
+            max-width: 580px;
+            font-size: 1.08rem;
+            color: #f2e9df;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .hero .btn-outline {
+            border-color: white;
+            color: white;
+        }
+
+        .hero .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* =========================
+           GENERAL SECTION
+        ========================= */
+        section {
+            padding: 90px 0;
+        }
+
+        .section-header {
+            max-width: 650px;
+            margin: 0 auto 45px;
+            text-align: center;
+        }
+
+        .section-header span {
+            color: var(--secondary);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+        }
+
+        .section-header h2 {
+            font-family: "Playfair Display", serif;
+            color: var(--primary);
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            margin: 8px 0 12px;
+        }
+
+        .section-header p {
+            color: var(--text);
+        }
+
+        /* =========================
+           ABOUT
+        ========================= */
+        .about {
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            height: 500px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-badge {
+            position: absolute;
+            right: -25px;
+            bottom: 30px;
+            padding: 18px 22px;
+            background: var(--primary);
+            color: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .about-text h2 {
+            font-family: "Playfair Display", serif;
+            color: var(--primary);
+            font-size: 2.7rem;
+            margin-bottom: 18px;
+        }
+
+        .about-text p {
+            color: var(--text);
+            margin-bottom: 25px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .feature {
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            background: var(--cream);
+        }
+
+        .feature i {
+            color: var(--secondary);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .feature h4 {
+            color: var(--primary);
+            font-size: 0.95rem;
+        }
+
+        /* =========================
+           MENU
+        ========================= */
+        .menu {
+            background: var(--light);
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 35px;
+        }
+
+        .filter-btn {
+            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--primary);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .menu-card {
+            overflow: hidden;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: 0 8px 25px rgba(62,34,20,0.07);
+            transition: var(--transition);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow);
+        }
+
+        .menu-image {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .menu-image img {
+            height: 100%;
+            transition: 0.5s ease;
+        }
+
+        .menu-card:hover .menu-image img {
+            transform: scale(1.06);
+        }
+
+        .menu-info {
+            padding: 20px;
+        }
+
+        .menu-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .menu-top h3 {
+            color: var(--primary);
+            font-family: "Playfair Display", serif;
+            font-size: 1.25rem;
+        }
+
+        .price {
+            color: var(--secondary);
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .menu-info p {
+            color: var(--text);
+            font-size: 0.92rem;
+        }
+
+        /* =========================
+           WHY US
+        ========================= */
+        .why-us {
+            background: var(--primary);
+            color: white;
+        }
+
+        .why-us .section-header h2 {
+            color: white;
+        }
+
+        .why-us .section-header p {
+            color: #dfd1c5;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .why-card {
+            padding: 30px 22px;
+            text-align: center;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .why-card:hover {
+            transform: translateY(-6px);
+            background: rgba(255,255,255,0.11);
+        }
+
+        .why-card i {
+            font-size: 2rem;
+            color: #e5ae6b;
+            margin-bottom: 17px;
+        }
+
+        .why-card h3 {
+            margin-bottom: 8px;
+        }
+
+        .why-card p {
+            color: #dbcfc6;
+            font-size: 0.9rem;
+        }
+
+        /* =========================
+           GALLERY
+        ========================= */
+        .gallery {
+            background: var(--white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .gallery-item {
+            height: 250px;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .gallery-item img {
+            height: 100%;
+            transition: 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        /* =========================
+           TESTIMONIALS
+        ========================= */
+        .testimonials {
+            background: var(--light);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .testimonial {
+            background: var(--white);
+            padding: 28px;
+            border-radius: var(--radius);
+            box-shadow: 0 8px 25px rgba(62,34,20,0.06);
+        }
+
+        .stars {
+            color: #e2a04e;
+            margin-bottom: 15px;
+        }
+
+        .testimonial p {
+            color: var(--text);
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .customer {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .customer-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+        }
+
+        .customer h4 {
+            color: var(--primary);
+        }
+
+        .customer small {
+            color: var(--text);
+        }
+
+        /* =========================
+           CONTACT
+        ========================= */
+        .contact {
+            background: var(--white);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 40px;
+            align-items: stretch;
+        }
+
+        .contact-info {
+            padding: 35px;
+            background: var(--primary);
+            color: white;
+            border-radius: 22px;
+        }
+
+        .contact-info h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 2.3rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-info > p {
+            color: #dfd1c5;
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .contact-item i {
+            color: #e6ad68;
+            font-size: 1.2rem;
+            margin-top: 4px;
+        }
+
+        .contact-item h4 {
+            margin-bottom: 2px;
+        }
+
+        .contact-item p {
+            color: #dbcfc6;
+        }
+
+        .contact-form {
+            padding: 35px;
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            background: var(--cream);
+        }
+
+        .contact-form h3 {
+            color: var(--primary);
+            font-family: "Playfair Display", serif;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 12px;
+            padding: 14px;
+            outline: none;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(201,139,85,0.12);
+        }
+
+        .form-group textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+        footer {
+            background: #21130d;
+            color: white;
+            padding: 55px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 35px;
+        }
+
+        .footer-brand p {
+            max-width: 400px;
+            color: #bcaea4;
+            margin-top: 15px;
+        }
+
+        footer h3 {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            display: block;
+            color: #bcaea4;
+            margin-bottom: 8px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .socials {
+            display: flex;
+            gap: 10px;
+        }
+
+        .socials a {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .socials a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            color: #9f9188;
+            font-size: 0.9rem;
+        }
+
+        /* =========================
+           WHATSAPP
+        ========================= */
+        .whatsapp {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            width: 58px;
+            height: 58px;
+            display: grid;
+            place-items: center;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            font-size: 1.7rem;
+            z-index: 900;
+            box-shadow: 0 8px 25px rgba(37,211,102,0.35);
+            transition: var(--transition);
+        }
+
+        .whatsapp:hover {
+            transform: scale(1.08);
+        }
+
+        /* =========================
+           SCROLL ANIMATION
+        ========================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.7s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+        @media (max-width: 900px) {
+
+            .nav-links {
+                position: absolute;
+                top: 78px;
+                left: 0;
+                width: 100%;
+                padding: 25px;
+                background: var(--cream);
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 18px;
+                box-shadow: var(--shadow);
+                transform: translateY(-150%);
+                transition: var(--transition);
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            section {
+                padding: 70px 0;
+            }
+
+            .hero {
+                min-height: 90vh;
+                padding-top: 120px;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .about-image img {
+                height: 380px;
+            }
+
+            .about-badge {
+                right: 15px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .gallery-item {
+                height: 180px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Logo mobile */
+            .logo img {
+                width: 145px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+    <header>
+        <div class="container navbar">
+
+            <!-- LOGO-GA AAD SOO DIRTAY -->
+            <a href="#home" class="logo">
+                <img src="images/qaxwanaag-01.png" alt="Qaxwo Wanaag ">
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#menu">Menu</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </div>
+    </header>
+
+
+    <!-- =========================
+         HERO
+    ========================== -->
+    <section class="hero" id="home">
+        <div class="container">
+
+            <div class="hero-content reveal">
+
+                <span class="hero-badge">
+                    ☕ Soo dhowow Qaxwo Wanaag
+                </span>
+
+                <h1>
+                    Qaxwo <span>Wanaag</span>,
+                    Maalin Wanaagsan.
+                </h1>
+
+                <p>
+                    Ku raaxayso qaxwo tayo leh, dhadhan gaar ah
+                    iyo jawi diiran oo loogu talagalay nasasho,
+                    shaqo iyo kulan wanaagsan.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#menu" class="btn btn-primary">
+                        Eeg Menu-ga
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="#contact" class="btn btn-outline">
+                        Nala Soo Xiriir
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =========================
+         ABOUT
+    ========================== -->
+    <section class="about" id="about">
+        <div class="container">
+
+            <div class="about-grid">
+
+                <div class="about-image reveal">
+                    <img
+                        src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1000&q=85"
+                        alt="Qaxwo Wanaag coffee shop"
+                    >
+
+                    <div class="about-badge">
+                        <strong>100%</strong><br>
+                        Qaxwo Jacayl Lagu Sameeyay
+                    </div>
+                </div>
+
+                <div class="about-text reveal">
+
+                    <span>ABOUT US</span>
+
+                    <h2>
+                        Meel aad ku raaxaysato qaxwadaada.
+                    </h2>
+
+                    <p>
+                        Qaxwo Wanaag waa coffee shop loogu talagalay
+                        dadka jecel qaxwo tayo leh, dhadhan wanaagsan
+                        iyo jawi deggan.
+                    </p>
+
+                    <p>
+                        Waxaan aaminsanahay in koob kasta oo qaxwo ah
+                        uu keeno farxad, wada sheekeysi iyo xasuus
+                        wanaagsan.
+                    </p>
+
+                    <div class="features">
+
+                        <div class="feature">
+                            <i class="fa-solid fa-mug-hot"></i>
+                            <h4>Qaxwo Tayo Leh</h4>
+                        </div>
+
+                        <div class="feature">
+                            <i class="fa-solid fa-heart"></i>
+                            <h4>Adeeg Wanaagsan</h4>
+                        </div>
+
+                        <div class="feature">
+                            <i class="fa-solid fa-leaf"></i>
+                            <h4>Jawi Deggan</h4>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =========================
+         MENU
+    ========================== -->
+    <section class="menu" id="menu">
+
+        <div class="container">
+
+            <div class="section-header reveal">
+                <span>OUR MENU</span>
+                <h2>Menu-ga Qaxwo Wanaag</h2>
+                <p>
+                    Ka dooro cabitaanka ama macmacaanka aad ugu jeceshahay.
+                </p>
+            </div>
+
+            <div class="filters reveal">
+
+                <button class="filter-btn active" data-filter="all">
+                    Dhammaan
+                </button>
+
+                <button class="filter-btn" data-filter="coffee">
+                    Coffee
+                </button>
+
+                <button class="filter-btn" data-filter="cold">
+                    Cold Drinks
+                </button>
+
+                <button class="filter-btn" data-filter="food">
+                    Food
+                </button>
+
+            </div>
+
+            <div class="menu-grid">
+
+                <article class="menu-card reveal" data-category="coffee">
+                    <div class="menu-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80"
+                            alt="Somali Coffee"
+                        >
+                    </div>
+
+                    <div class="menu-info">
+                        <div class="menu-top">
+                            <h3>Somali Coffee</h3>
+                            <span class="price">$3.50</span>
+                        </div>
+
+                        <p>
+                            Qaxwo Soomaaliyeed oo caraf iyo dhadhan gaar ah leh.
+                        </p>
+                    </div>
+                </article>
+
+
+                <article class="menu-card reveal" data-category="coffee">
+                    <div class="menu-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80"
+                            alt="Cappuccino"
+                        >
+                    </div>
+
+                    <div class="menu-info">
+                        <div class="menu-top">
+                            <h3>Cappuccino</h3>
+                            <span class="price">$4.00</span>
+                        </div>
+
+                        <p>
+                            Espresso, caano kulul iyo foam jilicsan.
+                        </p>
+                    </div>
+                </article>
+
+
+                <article class="menu-card reveal" data-category="coffee">
+                    <div class="menu-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&q=80"
+                            alt="Latte"
+                        >
+                    </div>
+
+                    <div class="menu-info">
+                        <div class="menu-top">
+                            <h3>Classic Latte</h3>
+                            <span class="price">$4.50</span>
+                        </div>
+
+                        <p>
+                            Espresso jilicsan oo lagu daray caano creamy ah.
+                        </p>
+                    </div>
+                </article>
+
+
+                <article class="menu-card reveal" data-category="cold">
+                    <div class="menu-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=80"
+                            alt="Iced Coffee"
+                        >
+                    </div>
+
+                    <div class="menu-info">
+                        <div class="menu-top">
+                            <h3>Iced Coffee</h3>
+                            <span class="price">$4.50</span>
+                        </div>
+
+                        <p>
+                            Qaxwo qabow oo refreshing ah.
+                        </p>
+                    </div>
+                </article>
+
+
+                <article class="menu-card reveal" data-category="cold">
+                    <div class="menu-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80"
+                            alt="Iced Latte"
+                        >
+                    </div>
+
+                    <div class="menu-info">
+                        <div class="menu-top">
+                            <h3>Iced Latte</h3>
+                            <span class="price">$5.00</span>
+                        </div>
+
+                        <p>
+                            Latte qabow oo leh dhadhan macaan.
+                        </p>
+                    </div>
+                </article>
+
+
+                <article class="menu-card reveal" data-category="food">
+                    <div class="menu-image">
+                        <img
+                            src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80"
+                            alt="Croissant"
+                        >
+                    </div>
+
+                    <div class="menu-info">
+                        <div class="menu-top">
+                            <h3>Fresh Croissant</h3>
+                            <span class="price">$3.00</span>
+                        </div>
+
+                        <p>
+                            Croissant cusub oo crispy ah.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =========================
+         WHY US
+    ========================== -->
+    <section class="why-us">
+
+        <div class="container">
+
+            <div class="section-header reveal">
+                <span>WHY US</span>
+                <h2>Maxaa Qaxwo Wanaag ka dhigaya mid gaar ah?</h2>
+                <p>
+                    Waxaan isku darnaa tayo, dhadhan iyo adeeg wanaagsan.
+                </p>
+            </div>
+
+            <div class="why-grid">
+
+                <div class="why-card reveal">
+                    <i class="fa-solid fa-seedling"></i>
+                    <h3>Fresh Coffee</h3>
+                    <p>
+                        Waxaan doorannaa qaxwo tayo leh oo cusub.
+                    </p>
+                </div>
+
+                <div class="why-card reveal">
+                    <i class="fa-solid fa-couch"></i>
+                    <h3>Cozy Atmosphere</h3>
+                    <p>
+                        Jawi raaxo leh oo aad ku nasan karto.
+                    </p>
+                </div>
+
+                <div class="why-card reveal">
+                    <i class="fa-solid fa-face-smile"></i>
+                    <h3>Friendly Service</h3>
+                    <p>
+                        Macaamiisheena waxaan ula dhaqannaa si wanaagsan.
+                    </p>
+                </div>
+
+                <div class="why-card reveal">
+                    <i class="fa-solid fa-wifi"></i>
+                    <h3>Work & Relax</h3>
+                    <p>
+                        Meel ku habboon shaqo, kulan iyo nasasho.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         GALLERY
+    ========================== -->
+    <section class="gallery" id="gallery">
+
+        <div class="container">
+
+            <div class="section-header reveal">
+                <span>OUR GALLERY</span>
+                <h2>Qaxwo, Jawi & Farxad</h2>
+                <p>
+                    Wax yar ka eeg jawiga Qaxwo Wanaag.
+                </p>
+            </div>
+
+            <div class="gallery-grid">
+
+                <div class="gallery-item reveal">
+                    <img
+                        src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80"
+                        alt="Coffee"
+                    >
+                </div>
+
+                <div class="gallery-item reveal">
+                    <img
+                        src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=800&q=80"
+                        alt="Coffee shop"
+                    >
+                </div>
+
+                <div class="gallery-item reveal">
+                    <img
+                        src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80"
+                        alt="Coffee cup"
+                    >
+                </div>
+
+                <div class="gallery-item reveal">
+                    <img
+                        src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80"
+                        alt="Cafe interior"
+                    >
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         TESTIMONIALS
+    ========================== -->
+    <section class="testimonials">
+
+        <div class="container">
+
+            <div class="section-header reveal">
+                <span>TESTIMONIALS</span>
+                <h2>Macaamiisheennu maxay leeyihiin?</h2>
+            </div>
+
+            <div class="testimonial-grid">
+
+                <div class="testimonial reveal">
+
+                    <div class="stars">
+                        ★★★★★
+                    </div>
+
+                    <p>
+                        "Qaxwada aad bay u fiican tahay, meesha na waa
+                        mid aad u degan. Waa meel aan mar walba jeclahay
+                        inaan ku soo laabto."
+                    </p>
+
+                    <div class="customer">
+                        <div class="customer-avatar">A</div>
+
+                        <div>
+                            <h4>Ahmed</h4>
+                            <small>Customer</small>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="testimonial reveal">
+
+                    <div class="stars">
+                        ★★★★★
+                    </div>
+
+                    <p>
+                        "Adeeg wanaagsan iyo coffee aad u macaan.
+                        Qaxwo Wanaag runtii waa meel fiican."
+                    </p>
+
+                    <div class="customer">
+                        <div class="customer-avatar">S</div>
+
+                        <div>
+                            <h4>Sarah</h4>
+                            <small>Customer</small>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="testimonial reveal">
+
+                    <div class="stars">
+                        ★★★★★
+                    </div>
+
+                    <p>
+                        "Waxaan jeclahay jawiga iyo sida loo diyaariyo
+                        coffee-ga. Aad ayaan ugu qanacsanahay."
+                    </p>
+
+                    <div class="customer">
+                        <div class="customer-avatar">M</div>
+
+                        <div>
+                            <h4>Mohamed</h4>
+                            <small>Customer</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CONTACT
+    ========================== -->
+    <section class="contact" id="contact">
+
+        <div class="container">
+
+            <div class="section-header reveal">
+                <span>CONTACT US</span>
+                <h2>Nala Soo Xiriir</h2>
+                <p>
+                    Waxaan jeclaan lahayn inaan kaa maqalno.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+
+                <div class="contact-info reveal">
+
+                    <h2>Qaxwo Wanaag</h2>
+
+                    <p>
+                        Soo booqo, dalbo qaxwada aad jeceshahay,
+                        kuna raaxayso jawigayaga.
+                    </p>
+
+                    <div class="contact-item">
+                        <i class="fa-solid fa-location-dot"></i>
+
+                        <div>
+                            <h4>Goobta</h4>
+                            <p>Mogadishu, Somalia</p>
+                        </div>
+                    </div>
+
+                    <!-- NUMBER-KA CUSUB -->
+                    <div class="contact-item">
+                        <i class="fa-solid fa-phone"></i>
+
+                        <div>
+                            <h4>Telefoon</h4>
+                            <p>616856015</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fa-solid fa-envelope"></i>
+
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@qaxwoswanaag.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fa-solid fa-clock"></i>
+
+                        <div>
+                            <h4>Opening Hours</h4>
+                            <p>Sat - Thu: 7:00 AM - 10:00 PM</p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <form class="contact-form reveal" id="contactForm">
+
+                    <h3>Fariin noo dir</h3>
+
+                    <div class="form-group">
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Magacaaga"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Email-kaaga"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <input
+                            type="text"
+                            id="subject"
+                            placeholder="Mawduuca"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <textarea
+                            id="message"
+                            placeholder="Fariintaada..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Dir Fariinta
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+    <footer>
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-brand">
+
+                    <!-- LOGO-GA AAD SOO DIRTAY -->
+                    <a href="#home" class="logo">
+                        <img
+                            src="images/logo2.png"
+                            alt=" "
+                        >
+                    </a>
+
+                    <p>
+                        Qaxwo tayo leh, dhadhan wanaagsan
+                        iyo adeeg qalbi furan.
+                    </p>
+
+                </div>
+
+                <div>
+                    <h3>Quick Links</h3>
+
+                    <div class="footer-links">
+                        <a href="#home">Home</a>
+                        <a href="#about">About</a>
+                        <a href="#menu">Menu</a>
+                        <a href="#gallery">Gallery</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3>Follow Us</h3>
+
+                    <div class="socials">
+
+                        <a href="#" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+
+                        <a href="#" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                        <a href="#" aria-label="TikTok">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </a>
+
+                        <a href="#" aria-label="Twitter">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="copyright">
+                © 2026 Qaxwo Wanaag. All Rights Reserved.
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- WhatsApp - NUMBER-KA CUSUB -->
+    <a
+        href="https://wa.me/252616856015"
+        class="whatsapp"
+        target="_blank"
+        aria-label="WhatsApp"
+    >
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+    <script>
+
+        // =========================
+        // MOBILE NAVIGATION
+        // =========================
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", () => {
+
+            navLinks.classList.toggle("active");
+
+            const icon = menuToggle.querySelector("i");
+
+            if (navLinks.classList.contains("active")) {
+                icon.classList.remove("fa-bars");
+                icon.classList.add("fa-xmark");
+            } else {
+                icon.classList.remove("fa-xmark");
+                icon.classList.add("fa-bars");
+            }
+
+        });
+
+
+        // Close mobile menu after clicking a link
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navLinks.classList.remove("active");
+
+                const icon = menuToggle.querySelector("i");
+
+                icon.classList.remove("fa-xmark");
+                icon.classList.add("fa-bars");
+
+            });
+
+        });
+
+
+        // =========================
+        // MENU FILTER
+        // =========================
+
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const menuCards = document.querySelectorAll(".menu-card");
+
+        filterButtons.forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                filterButtons.forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+                button.classList.add("active");
+
+                const filter = button.dataset.filter;
+
+                menuCards.forEach(card => {
+
+                    const category = card.dataset.category;
+
+                    if (filter === "all" || category === filter) {
+                        card.style.display = "block";
+
+                        setTimeout(() => {
+                            card.style.opacity = "1";
+                            card.style.transform = "translateY(0)";
+                        }, 50);
+
+                    } else {
+
+                        card.style.opacity = "0";
+                        card.style.transform = "translateY(15px)";
+
+                        setTimeout(() => {
+                            card.style.display = "none";
+                        }, 250);
+
+                    }
+
+                });
+
+            });
+
+        });
+
+
+        // =========================
+        // SCROLL REVEAL
+        // =========================
+
+        const revealElements = document.querySelectorAll(".reveal");
+
+        const revealOnScroll = () => {
+
+            revealElements.forEach(element => {
+
+                const elementTop =
+                    element.getBoundingClientRect().top;
+
+                const windowHeight = window.innerHeight;
+
+                if (elementTop < windowHeight - 80) {
+                    element.classList.add("show");
+                }
+
+            });
+
+        };
+
+        window.addEventListener("scroll", revealOnScroll);
+
+        revealOnScroll();
+
+
+        // =========================
+        // CONTACT FORM
+        // =========================
+
+        const contactForm =
+            document.getElementById("contactForm");
+
+        contactForm.addEventListener("submit", (event) => {
+
+            event.preventDefault();
+
+            const name =
+                document.getElementById("name").value;
+
+            alert(
+                `Mahadsanid ${name}! Fariintaada waa la helay.`
+            );
+
+            contactForm.reset();
+
+        });
+
+
+        // =========================
+        // HEADER SHADOW ON SCROLL
+        // =========================
+
+        const header = document.querySelector("header");
+
+        window.addEventListener("scroll", () => {
+
+            if (window.scrollY > 50) {
+
+                header.style.boxShadow =
+                    "0 8px 25px rgba(62,34,20,0.10)";
+
+            } else {
+
+                header.style.boxShadow = "none";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
